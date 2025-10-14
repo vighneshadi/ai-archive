@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "AI Archive - ChatGPT Saver",
+  "version": "1.0.0",
+  "description": "Save your ChatGPT conversations directly to AI Archive",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chat.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://chat.openai.com/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "service_worker": "background-simple.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Archive"
+  }
+}
