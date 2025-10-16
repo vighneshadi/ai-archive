@@ -397,6 +397,15 @@ function App() {
   }
 
   const deleteNote = async (id: string) => {
+    // Show confirmation dialog
+    const confirmed = window.confirm(
+      'Are you sure you want to delete this conversation? This action cannot be undone.'
+    )
+    
+    if (!confirmed) {
+      return // User cancelled the deletion
+    }
+    
     if (user) {
       try {
         await deleteDoc(doc(collection(db, 'notes'), id))
@@ -538,6 +547,15 @@ function App() {
 
   const deleteComment = async (commentId: string) => {
     if (!selectedNote) return
+
+    // Show confirmation dialog
+    const confirmed = window.confirm(
+      'Are you sure you want to delete this comment? This action cannot be undone.'
+    )
+    
+    if (!confirmed) {
+      return // User cancelled the deletion
+    }
 
     const updatedNote = {
       ...selectedNote,
