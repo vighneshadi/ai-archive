@@ -149,6 +149,10 @@ function App() {
   const generateTitle = async (content: string): Promise<string> => {
     if (!content.trim()) return 'Conversation'
     
+    console.log('🤖 Starting AI title generation...')
+    console.log('API Key available:', !!import.meta.env.VITE_OPENAI_API_KEY)
+    console.log('API Key starts with:', import.meta.env.VITE_OPENAI_API_KEY?.substring(0, 10) + '...')
+    
     try {
       // Extract the first user message for context
       const userMessages = content.split('\n')
@@ -157,8 +161,10 @@ function App() {
         .filter(msg => msg.length > 0)
       
       const firstMessage = userMessages[0] || content.substring(0, 200)
+      console.log('First message for AI:', firstMessage)
       
       // Call AI API to generate a smart title
+      console.log('🚀 Making API call to OpenAI...')
       const response = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: {
@@ -182,19 +188,30 @@ function App() {
         })
       })
       
+      console.log('📡 API Response status:', response.status)
+      console.log('📡 API Response ok:', response.ok)
+      
       if (response.ok) {
         const data = await response.json()
+        console.log('📦 API Response data:', data)
         const aiTitle = data.choices[0]?.message?.content?.trim()
+        console.log('🎯 AI Generated Title:', aiTitle)
         if (aiTitle && aiTitle.length > 0) {
+          console.log('✅ Using AI title:', aiTitle)
           return aiTitle
         }
+      } else {
+        const errorText = await response.text()
+        console.log('❌ API Error Response:', errorText)
       }
     } catch (error) {
-      console.log('AI title generation failed, using fallback:', error)
+      console.log('❌ AI title generation failed, using fallback:', error)
     }
     
-    // Fallback to keyword-based approach
-    return generateFallbackTitle(content)
+    console.log('🔄 Falling back to keyword-based title')
+    const fallbackTitle = generateFallbackTitle(content)
+    console.log('📝 Fallback title:', fallbackTitle)
+    return fallbackTitle
   }
 
   // Generate AI-powered tag suggestions
